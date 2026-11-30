@@ -7,6 +7,7 @@ class Zombie {
         this.currentTime = null;
         this.laasteKeerDamage = -1000;
         this.damageDelay = 1000;
+        this.damageZombie = 50;
     }
 
     teken() {
@@ -38,7 +39,7 @@ class Zombie {
 
       if (this.geraakt == true) {
         if (this.currentTime - this.laasteKeerDamage > this.damageDelay) {
-        speler.health -= 10;
+        speler.health -= this.damageZombie;
         this.laasteKeerDamage = millis();
         }
       }

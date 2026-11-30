@@ -139,3 +139,6 @@ https://www.w3schools.com/js/js_timers.asp
 
 item uit array verwijderen: 
 https://www.w3schools.com/jsref/jsref_splice.asp
+
+for loop stoppen:
+https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20terminates%20the%20execution%20of%20a,the%20loop.%20No%20more%20loop%20iterations%20are%20executed.

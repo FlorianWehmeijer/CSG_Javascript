@@ -2,11 +2,11 @@
 class Speler {
   
     constructor() {
-    this.x = 400;
-    this.y = 300;
+    this.x = 600;
+    this.y = 400;
     // this.animatie = [];
     // this.frameNummer =  3;
-    this.stapGrootte = 4;
+    this.stapGrootte = 3;
     this.health = 100;
     this.maxhealth = 100;
   }

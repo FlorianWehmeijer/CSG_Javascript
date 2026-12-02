@@ -14,9 +14,11 @@ class Spel {
     this.laasteKeerGespawned = -1000;
     this.spawnDelay = 1500;
     this.laatsteSchot = -1000;
-    this.schietDelay = 500
+    this.schietDelay = 500;
     this.waveBerichtStart = 0;
     this.waveBerichtTijd = 2500;
+    this.highscore = 0;
+    this.hoogstewave = 0;
   }
 
   nieuwSpel() {
@@ -79,13 +81,26 @@ class Spel {
           }
         }
       }
+      this.updatehighscore();
       this.speler.beweeg();
       if (this.speler.health <= 0) {
         this.toestand = 'einde'
       }
-      if (this.zombieLijst.length == 0 && this.aantalGespawndeZombies <= this.maxAantalZombies) {
+      if (this.zombieLijst.length == 0 && this.aantalGespawndeZombies >= this.maxAantalZombies && this.wave < 3) {
         this.nieuwWave();
       }
+      if (this.zombieLijst.length == 0 && this.wave == 3) {
+        this.toestand = 'gewonnen';
+      }
+  }
+
+  updatehighscore() {
+    if (this.score > this.highscore) {
+      this.highscore = this.score;
+    }
+    if (this.wave > this.hoogstewave) {
+      this.hoogstewave = this.wave;
+    }
   }
 
   verwerkInvoer() {
@@ -157,6 +172,9 @@ class Spel {
   tekenHomeScreen() {
     background('#fec013');
     this.tekenTekst(0,0,'Klaar voor het spel?\nDruk spatie om te starten','black',20);
+    if (this.highscore > 0) {
+      this.tekenTekst(400,-200,'HighScore: '+this.highscore+'\nHoogsteWave:'+this.hoogstewave,'black',20);
+    }
     this.tekenKnop(500,300,200,60,'START','spelen');
     this.tekenKnop(1100,700,50,50,'?','hulpmenu');
   }
@@ -177,6 +195,12 @@ class Spel {
   tekenEindScherm() {
     background('#B50016');
     this.tekenTekst(0,0,'Je bent doodgegaan!\nJe score: '+this.score+'.\n\nDruk op n om een nieuw spel te starten','white',20);
+    this.tekenKnop(450,50,300,60,'Terug naar startscherm',null,'true');
+  }
+
+  tekenWinScherm() {
+    background('#B50016');
+    this.tekenTekst(0,0,'Je hebt gewonnen!\nJe score: '+this.score+'.\n\nDruk op n om een nieuw spel te starten','white',20);
     this.tekenKnop(450,50,300,60,'Terug naar startscherm',null,'true');
   }
 
@@ -204,6 +228,9 @@ class Spel {
     }
     if (this.toestand == 'einde') {
       this.tekenEindScherm();
+    }
+    if (this.toestand == 'gewonnen') {
+      this.tekenWinScherm();
     }
   }
 }

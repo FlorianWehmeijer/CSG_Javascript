@@ -7,7 +7,7 @@ class Zombie {
         this.currentTime = null;
         this.laasteKeerDamage = -1000;
         this.damageDelay = 1000;
-        this.damageZombie = 50;
+        this.damageZombie = 20;
     }
 
     teken() {

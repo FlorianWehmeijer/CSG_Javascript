@@ -12,13 +12,19 @@ class Spel {
     this.aantalBeginMaxZombies = 8;
     this.currentTime = null;
     this.laasteKeerGespawned = -1000;
-    this.spawnDelay = 1500;
+    this.laasteKeerGespawnedGroteZombie = -1000;
+    this.spawnDelay = 1000;
+    this.spawnDelayGroteZombie = 2000;
     this.laatsteSchot = -1000;
     this.schietDelay = 500;
     this.waveBerichtStart = 0;
     this.waveBerichtTijd = 2500;
     this.highscore = 0;
     this.hoogstewave = 0;
+    this.damageNormaleZombie = 20;
+    this.damageGroteZombie = 30;
+    this.killScoreNormaleZombie = 100;
+    this.killScoreGroteZombie = 250;
   }
 
   nieuwSpel() {
@@ -39,7 +45,10 @@ class Spel {
     this.maxAantalZombies = this.aantalBeginMaxZombies+floor(this.wave*8);
     this.aantalGespawndeZombies = this.aantalZombies;
     for (var b = 0;b<this.aantalZombies;b++) {
-      this.zombieLijst.push(new Zombie());
+      this.zombieLijst.push(new Zombie(50,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie));
+    }
+    if (this.wave == 10) {
+      this.zombieLijst.push(new Zombie(150,0.5,5,this.damageNormaleZombie,this.killScoreNormaleZombie));
     }
     this.waveBerichtStart = millis();
   }
@@ -56,10 +65,16 @@ class Spel {
       if (this.toestand == 'spelen') {
         if (this.aantalGespawndeZombies < this.maxAantalZombies) {
           if (this.currentTime - this.laasteKeerGespawned > this.spawnDelay) {
-            this.zombieLijst.push(new Zombie());
+            this.zombieLijst.push(new Zombie(50,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie));
             this.aantalZombies ++;
             this.aantalGespawndeZombies ++;
             this.laasteKeerGespawned = millis();
+          }
+          if (this.wave >= 3 && this.currentTime - this.laasteKeerGespawnedGroteZombie > this.spawnDelayGroteZombie) {
+            this.zombieLijst.push(new Zombie(80,0.5,3,this.damageGroteZombie,this.killScoreGroteZombie));
+            this.aantalZombies ++;
+            this.aantalGespawndeZombies ++;
+            this.laasteKeerGespawnedGroteZombie = millis();
           }
         }
       }
@@ -73,10 +88,13 @@ class Spel {
         this.kogelLijst[i].beweeg();
         for (var j = 0; j < this.zombieLijst.length; j++) {
           if (this.kogelLijst[i].wordtGeraakt(this.zombieLijst[j])) {
-            this.zombieLijst.splice(j,1);
+            this.zombieLijst[j].health--;
             this.kogelLijst.splice(i,1);
-            this.aantalZombies --;
-            this.score += 100;
+            if (this.zombieLijst[j].health <= 0) {
+              this.zombieLijst.splice(j,1);
+              this.aantalZombies --;
+              this.score += 100;
+            }
             break;
           }
         }
@@ -86,10 +104,10 @@ class Spel {
       if (this.speler.health <= 0) {
         this.toestand = 'einde'
       }
-      if (this.zombieLijst.length == 0 && this.aantalGespawndeZombies >= this.maxAantalZombies && this.wave < 3) {
+      if (this.zombieLijst.length == 0 && this.aantalGespawndeZombies >= this.maxAantalZombies && this.wave < 10) {
         this.nieuwWave();
       }
-      if (this.zombieLijst.length == 0 && this.wave == 3) {
+      if (this.zombieLijst.length == 0 && this.wave == 10) {
         this.toestand = 'gewonnen';
       }
   }

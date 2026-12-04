@@ -25,6 +25,11 @@ class Spel {
     this.damageGroteZombie = 30;
     this.killScoreNormaleZombie = 100;
     this.killScoreGroteZombie = 250;
+    this.ammo = 12;
+    this.maxAmmo = 12;
+    this.reloadStart = 0;
+    this.reloadDelay = 2000;
+    this.reloaden = false;
   }
 
   nieuwSpel() {
@@ -35,6 +40,7 @@ class Spel {
     this.speler.y = 400;
     this.nieuwWave();
     this.speler.health = 100;
+    this.ammo = this.maxAmmo;
   }
 
   nieuwWave() {
@@ -55,6 +61,23 @@ class Spel {
   
   schiet() {
     this.kogelLijst.push(new Kogel(this.speler.x,this.speler.y,mouseX,mouseY));
+  }
+
+  reload() {
+    if (this.reloadStart == 0) {
+      this.reloadStart = millis();
+      this.reloaden = true;
+    }
+  }
+
+  reloadUpdate() {
+    if (this.reloaden == true) {
+      if (this.currentTime - this.reloadStart > this.reloadDelay) {
+        this.ammo = this.maxAmmo;
+        this.reloadStart = 0;
+        this.reloaden = false;
+      }
+    }
   }
 
   update() {
@@ -79,11 +102,13 @@ class Spel {
         }
       }
       if (mouseIsPressed == true) {
-        if (this.currentTime - this.laatsteSchot > this.schietDelay) {
+        if (this.currentTime - this.laatsteSchot > this.schietDelay && this.ammo > 0 && this.reloaden == false) {
           this.schiet();
           this.laatsteSchot = millis();
+          this.ammo --;
         }
       }
+      this.reloadUpdate();
       for (var i = 0; i < this.kogelLijst.length; i++) {
         this.kogelLijst[i].beweeg();
         for (var j = 0; j < this.zombieLijst.length; j++) {
@@ -128,6 +153,12 @@ class Spel {
       // Spatie
       if (keyCode == 32) {
         this.toestand = 'spelen';
+      }
+    }
+
+    if (this.toestand == 'spelen') {
+      if (keyCode == 82) {
+        this.reload();
       }
     }
 
@@ -237,7 +268,7 @@ class Spel {
         this.tekenTekst(0,-200,'wave ' + this.wave,'black',100);
       }
       for (var b = 0;b<this.zombieLijst.length;b++) {
-      this.zombieLijst[b].teken();
+      this.zombieLijst[b].teken(this.speler);
       }
       for (var i = 0; i < this.kogelLijst.length; i++) {
         this.kogelLijst[i].teken();

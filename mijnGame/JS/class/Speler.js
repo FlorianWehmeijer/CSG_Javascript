@@ -15,19 +15,19 @@ class Speler {
     var dx = 0;
     var dy = 0;
 
-    if (keyIsDown(LEFT_ARROW)) {
+    if (keyIsDown(65)) {
         dx = -1;
     }
 
-    if (keyIsDown(RIGHT_ARROW)) {
+    if (keyIsDown(68)) {
         dx = 1;
     }
 
-    if (keyIsDown(UP_ARROW)) {
+    if (keyIsDown(87)) {
         dy = -1;
     }
 
-    if (keyIsDown(DOWN_ARROW)) {
+    if (keyIsDown(83)) {
         dy = 1;
     }
 
@@ -43,8 +43,8 @@ class Speler {
   }
   
   teken() {
-    fill('white');
-    circle(this.x, this.y, 50);
+    imageMode(CENTER);
+    image(spelerPlaatje,this.x,this.y,75,75)
   }
 
 }

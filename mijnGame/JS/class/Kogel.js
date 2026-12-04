@@ -17,10 +17,17 @@ class Kogel {
         this.y += this.richtingY*this.snelheid
     }
 
-    teken() {
-    fill('black');
-    circle(this.x, this.y, 25);
-    }
+teken() {
+    push();
+    translate(this.x, this.y);
+
+    var hoek = atan2(this.richtingY, this.richtingX);
+    rotate(hoek);
+
+    imageMode(CENTER);
+    image(kogelPlaatje, 0, 0, 50, 50);
+    pop();
+}
 
     wordtGeraakt(zombie) {
         if (dist(this.x, this.y, zombie.x, zombie.y) < 50) {

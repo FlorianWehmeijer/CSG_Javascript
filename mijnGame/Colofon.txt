@@ -1,5 +1,5 @@
 Zombie naar speler bewegen met chatgpt:
-    Promt: Ik ben een 2d zombieshooter aan het maken. hoe kan ik ervoor zorgen dat de zombies naar de speler toebewegen?
+    Promt: Ik ben een zombieshooter aan het maken. hoe kan ik ervoor zorgen dat de zombies naar de speler toebewegen? Leg duidelijk uit hoe ik dit kan fixen. (JS bestand toegevoegd)
     Antwoord: 
     Het principe is eigenlijk heel simpel: iedere zombie kijkt waar de speler staat, berekent de richting en zet vervolgens iedere frame een klein stapje in die richting.
     1. De positie van de zombie en speler
@@ -141,4 +141,96 @@ item uit array verwijderen:
 https://www.w3schools.com/jsref/jsref_splice.asp
 
 for loop stoppen:
-https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20terminates%20the%20execution%20of%20a,the%20loop.%20No%20more%20loop%20iterations%20are%20executed.
+https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20terminates%20the%20execution%20of%20a,the%20loop.%20No%20more%20loop%20iterations%20are%20executed
+
+zombie plaatjes:
+https://opengameart.org/content/mini-zombie
+
+speler plaatjes:
+https://opengameart.org/content/animated-top-down-survivor-player
+
+kogel plaatje: 
+https://www.vecteezy.com/vector-art/57632637-pixel-art-bullet-game-asset-design
+
+
+Kogel Draaien in goede richting:
+https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.
+Ik had eerst:
+ teken() {
+    push()
+    var hoek = atan2(this.richtingY, this.richtingX);
+    rotate(hoek);
+    imageMode(CENTER);
+    image(kogelPlaatje,this.x, this.y, 50, 50);
+    pop(); 
+    }
+-> ik kwam er niet uit waarom de kogel soms wel en soms niet werkt getekend en waarom de kogel dan niet op de plek van de speler begon.
+Daarom in chatgpt gegooid met de promt: 
+Promt:    waarom werkt dit stuk code niet goed (de kogels worden af en toe getekend maar dan op de verkeerde plek?:     
+    teken() {
+    push();
+    var hoek = atan2(this.richtingY, this.richtingX);
+    rotate(hoek);
+    imageMode(CENTER);
+    image(kogelPlaatje, this.x, this.y, 50, 50);
+    pop(); 
+    }
+
+antwoord: Je code ziet er op het eerste gezicht grotendeels goed uit! Er zijn wel een paar dingen die ervoor kunnen zorgen dat het niet werkt zoals je verwacht.
+
+    Je gebruikt waarschijnlijk p5.js. Laten we de code even bekijken:
+    teken() {
+        push();
+
+        var hoek = atan2(this.richtingY, this.richtingX);
+        rotate(hoek);
+
+        imageMode(CENTER);
+        image(kogelPlaatje, this.x, this.y, 50, 50);
+
+        pop(); 
+    }
+
+
+    1. Mogelijk probleem: rotate(hoek)
+    Je berekent de hoek met:
+    var hoek = atan2(this.richtingY, this.richtingX);
+
+
+    Dit is op zichzelf correct. atan2() berekent de hoek op basis van de X- en Y-richting.
+
+    Maar let op: rotate() draait om de oorsprong (0,0) van het canvas, niet om de positie van je kogel.
+
+    Je kunt dit oplossen door eerst naar de positie van de kogel te gaan:
+    teken() {
+        push();
+
+        translate(this.x, this.y);
+
+        var hoek = atan2(this.richtingY, this.richtingX);
+        rotate(hoek);
+
+        imageMode(CENTER);
+        image(kogelPlaatje, 0, 0, 50, 50);
+
+        pop();
+    }
+
+
+    2. Controleer je variabelen
+    Controleer of deze variabelen daadwerkelijk bestaan en de juiste waarden hebben:
+    - this.richtingX
+    - this.richtingY
+    - this.x
+    - this.y
+    - kogelPlaatje
+    3. Wat gaat er precies mis?
+    Om je gericht te kunnen helpen, heb ik één vraag:
+
+    Wat gebeurt er als je deze code uitvoert?
+    1. De kogel wordt helemaal niet getoond.
+    2. De kogel wordt wel getoond, maar draait niet.
+    3. De kogel draait, maar staat op de verkeerde plek.
+    4. De kogel draait de verkeerde kant op.
+    5. Je krijgt een foutmelding.
+    Als je de foutmelding of de rest van je kogelcode stuurt, kan ik precies aanwijzen wat er misgaat!

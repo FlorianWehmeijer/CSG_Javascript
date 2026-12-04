@@ -43,8 +43,17 @@ class Speler {
   }
   
   teken() {
+    push();
+    translate(this.x, this.y);
+
+    var dx = mouseX - this.x;
+    var dy = mouseY - this.y;
+    var hoek = atan2(dy,dx);
+    rotate(hoek);
+
     imageMode(CENTER);
-    image(spelerPlaatje,this.x,this.y,75,75)
+    image(spelerPlaatje, 0, 0, 50, 50);
+    pop();
   }
 
 }

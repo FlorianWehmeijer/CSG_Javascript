@@ -152,6 +152,11 @@ https://opengameart.org/content/animated-top-down-survivor-player
 kogel plaatje: 
 https://www.vecteezy.com/vector-art/57632637-pixel-art-bullet-game-asset-design
 
+pistol plaatje: 
+https://www.shutterstock.com/image-vector/hand-drawn-police-black-glock-gun-2597538369?trackingId=27181d74-c538-4af8-b4cd-7daef39ae0ba&listId=searchResults
+
+kogel plaatje2:
+https://www.flaticon.com/free-icon/bullet_1461908
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.
@@ -234,3 +239,7 @@ antwoord: Je code ziet er op het eerste gezicht grotendeels goed uit! Er zijn we
     4. De kogel draait de verkeerde kant op.
     5. Je krijgt een foutmelding.
     Als je de foutmelding of de rest van je kogelcode stuurt, kan ik precies aanwijzen wat er misgaat!
+
+
+kleur doorzichig: 
+https://p5js.org/reference/p5/fill/

@@ -162,6 +162,10 @@ class Spel {
       }
     }
 
+    if (keyCode == 27) {
+      noLoop();
+    }
+
     if (this.toestand == 'spelen') {
       if (key == 'v') {
         this.toestand = 'einde';
@@ -238,7 +242,32 @@ class Spel {
   tekenSpeelScherm() {
     background('#38dd5c');
     this.tekenScorebord();
-    this.tekenTekst(0,0,'Spel\nDruk V om dood te gaan.','black',20);
+    this.tekenAmmoCounter();
+    // this.tekenTekst(475,220,this.ammo,'black',40);
+    // this.tekenTekst(510,230,'/','black',60);
+    // this.tekenTekst(540,240,this.maxAmmo,'black',40);
+    // image(pistolPlaatje,1100,700,140,140);
+  }
+
+  tekenAmmoCounter() {
+    push();
+    fill('black');
+    stroke("Yellow");
+    strokeWeight(3);
+    quad(950,775,1000,650,1175,650,1150,775);
+    image(pistolPlaatje,1075,700,150,150);
+    quad(1010,650,1030,600,1170,600,1160,650);
+    strokeWeight(1);
+    this.tekenTekst(448,226,this.ammo,'white',28);
+    image(kogelPlaatje2,1120,625,40,40)
+    image(kogelPlaatje2,1140,625,40,40)
+    noStroke();
+    this.tekenTekst(478,226, '  / ' + this.maxAmmo,'lightgrey',22);
+    fill(255, 255, 0);
+    rect(975,755,(160/12*this.ammo),12);
+    fill(255, 255, 0,100);
+    rect(975,755,160,12);
+    pop();
   }
 
   tekenEindScherm() {

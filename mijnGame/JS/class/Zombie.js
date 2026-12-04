@@ -15,11 +15,11 @@ class Zombie {
 
     teken(speler) {
       imageMode(CENTER);
-      if (this.x < speler.x) {
-        image(zombiePlaatje,this.x,this.y,60,60)
+      if (this.x <= speler.x) {
+        image(zombiePlaatje,this.x,this.y,this.grootte,this.grootte)
       }
       if (this.x > speler.x) {
-        image(zombiePlaatje2,this.x,this.y,60,60)
+        image(zombiePlaatje2,this.x,this.y,this.grootte,this.grootte)
       }
     }
 

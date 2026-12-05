@@ -146,6 +146,10 @@ https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20term
 zombie plaatjes:
 https://opengameart.org/content/mini-zombie
 
+Plaatje grote en eindbaas zombie met chatgpt.
+Promt: Maak voor mijn zombie shooter game nog 2 zombie prites (een grotere dan de eerste en 1 eindbaas zombie) hij moet passen bij de toegevoegde afbeelding Zombie. + sprite van kleine zombie toegevoegd.
+Resultaat: staat in images als Big Zombie and Boss Zombie.
+
 speler plaatjes:
 https://opengameart.org/content/animated-top-down-survivor-player
 
@@ -157,6 +161,12 @@ https://www.shutterstock.com/image-vector/hand-drawn-police-black-glock-gun-2597
 
 kogel plaatje2:
 https://www.flaticon.com/free-icon/bullet_1461908
+
+hart icoontje: 
+https://icons8.com/icon/4DpNVfpKdNK1/heart
+
+crosshair:
+https://mod.io/g/crosshair-x/m/white-medium-crosshair-w-black-outline#description
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.

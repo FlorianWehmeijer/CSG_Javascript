@@ -52,7 +52,7 @@ class Speler {
     rotate(hoek);
 
     imageMode(CENTER);
-    image(spelerPlaatje, 0, 0, 50, 50);
+    image(spelerPlaatje, 0, 0, 70, 70);
     pop();
   }
 

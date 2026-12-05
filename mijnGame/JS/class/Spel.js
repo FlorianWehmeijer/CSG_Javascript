@@ -30,6 +30,7 @@ class Spel {
     this.reloadStart = 0;
     this.reloadDelay = 2000;
     this.reloaden = false;
+    this.kleurTekstAmmoCounter = 'white';
   }
 
   nieuwSpel() {
@@ -51,10 +52,10 @@ class Spel {
     this.maxAantalZombies = this.aantalBeginMaxZombies+floor(this.wave*8);
     this.aantalGespawndeZombies = this.aantalZombies;
     for (var b = 0;b<this.aantalZombies;b++) {
-      this.zombieLijst.push(new Zombie(50,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie));
+      this.zombieLijst.push(new Zombie(60,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie,'klein'));
     }
     if (this.wave == 10) {
-      this.zombieLijst.push(new Zombie(150,0.5,5,this.damageNormaleZombie,this.killScoreNormaleZombie));
+      this.zombieLijst.push(new Zombie(150,0.5,5,this.damageNormaleZombie,this.killScoreNormaleZombie,'eindBaas'));
     }
     this.waveBerichtStart = millis();
   }
@@ -88,13 +89,13 @@ class Spel {
       if (this.toestand == 'spelen') {
         if (this.aantalGespawndeZombies < this.maxAantalZombies) {
           if (this.currentTime - this.laasteKeerGespawned > this.spawnDelay) {
-            this.zombieLijst.push(new Zombie(50,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie));
+            this.zombieLijst.push(new Zombie(60,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie,'klein'));
             this.aantalZombies ++;
             this.aantalGespawndeZombies ++;
             this.laasteKeerGespawned = millis();
           }
           if (this.wave >= 3 && this.currentTime - this.laasteKeerGespawnedGroteZombie > this.spawnDelayGroteZombie) {
-            this.zombieLijst.push(new Zombie(80,0.5,3,this.damageGroteZombie,this.killScoreGroteZombie));
+            this.zombieLijst.push(new Zombie(100,0.5,3,this.damageGroteZombie,this.killScoreGroteZombie,'groot'));
             this.aantalZombies ++;
             this.aantalGespawndeZombies ++;
             this.laasteKeerGespawnedGroteZombie = millis();
@@ -123,6 +124,12 @@ class Spel {
             break;
           }
         }
+      }
+      if (this.ammo == 0) {
+        this.kleurTekstAmmoCounter = 'red';
+      }
+      else {
+        this.kleurTekstAmmoCounter = 'white';
       }
       this.updatehighscore();
       this.speler.beweeg();
@@ -240,33 +247,62 @@ class Spel {
   }
 
   tekenSpeelScherm() {
-    background('#38dd5c');
-    this.tekenScorebord();
+    image(mapAchtergrond, 600, 400, width, height);
+    if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
+        this.tekenTekst(0,-200,'wave ' + this.wave,'black',100);
+      }
+      for (var b = 0;b<this.zombieLijst.length;b++) {
+      this.zombieLijst[b].teken(this.speler);
+      }
+      for (var i = 0; i < this.kogelLijst.length; i++) {
+        this.kogelLijst[i].teken();
+      }
+    this.speler.teken();
+    image(crosshair,mouseX,mouseY,75,75);
     this.tekenAmmoCounter();
-    // this.tekenTekst(475,220,this.ammo,'black',40);
-    // this.tekenTekst(510,230,'/','black',60);
-    // this.tekenTekst(540,240,this.maxAmmo,'black',40);
-    // image(pistolPlaatje,1100,700,140,140);
+    this.tekenHealthBar();
   }
 
   tekenAmmoCounter() {
     push();
-    fill('black');
+    fill(0,0,0,200);
     stroke("Yellow");
     strokeWeight(3);
     quad(950,775,1000,650,1175,650,1150,775);
     image(pistolPlaatje,1075,700,150,150);
     quad(1010,650,1030,600,1170,600,1160,650);
     strokeWeight(1);
-    this.tekenTekst(448,226,this.ammo,'white',28);
-    image(kogelPlaatje2,1120,625,40,40)
-    image(kogelPlaatje2,1140,625,40,40)
+    if (this.reloaden == true) {
+      this.tekenTekst(495,226,'reloaden','white',25);
+    }
+    else {
+      this.tekenTekst(448,226,this.ammo,this.kleurTekstAmmoCounter,28);
+      image(kogelPlaatje2,1120,625,40,40);
+      image(kogelPlaatje2,1140,625,40,40);
+      noStroke();
+      this.tekenTekst(478,226, '  / ' + this.maxAmmo,'lightgrey',22);
+      fill(255, 255, 0);
+      rect(975,755,(160/12*this.ammo),12);
+    }
     noStroke();
-    this.tekenTekst(478,226, '  / ' + this.maxAmmo,'lightgrey',22);
-    fill(255, 255, 0);
-    rect(975,755,(160/12*this.ammo),12);
     fill(255, 255, 0,100);
     rect(975,755,160,12);
+    pop();
+  }
+
+  tekenHealthBar() {
+    push();
+    stroke(192, 192, 192,180);
+    strokeWeight(1);
+    fill(0,0,0,150);
+    rect(920,25,250,30,10);
+    image(hartIcoon,1170,40,50,50);
+    stroke("black");
+    fill(209, 0, 28);
+    rect((1050-(120/100*this.speler.health)),32.5,(120/100*this.speler.health),15,20);
+    fill(209, 0, 28,150);
+    rect(930,32.5,120,15,20);
+    this.tekenTekst(502,-359,this.speler.health + ' / ' + this.speler.maxhealth,'white',18);
     pop();
   }
 
@@ -293,16 +329,6 @@ class Spel {
     if (this.toestand == 'spelen') {
       this.update();
       this.tekenSpeelScherm();
-      if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
-        this.tekenTekst(0,-200,'wave ' + this.wave,'black',100);
-      }
-      for (var b = 0;b<this.zombieLijst.length;b++) {
-      this.zombieLijst[b].teken(this.speler);
-      }
-      for (var i = 0; i < this.kogelLijst.length; i++) {
-        this.kogelLijst[i].teken();
-      }
-      this.speler.teken();
     }
     if (this.toestand == 'einde') {
       this.tekenEindScherm();

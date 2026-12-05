@@ -1,5 +1,5 @@
 class Zombie {
-    constructor(grootte,snelheid,health,damageZombie,killScore) {
+    constructor(grootte,snelheid,health,damageZombie,killScore,typeZombie) {
         this.x = random(50,1150);
         this.y = random(50,750);
         this.snelheid = snelheid;
@@ -10,17 +10,40 @@ class Zombie {
         this.damageZombie = damageZombie;
         this.grootte = grootte;
         this.health = health;
-        this.killScore = killScore;
+        this.killScore = killScore
+        this.typeZombie = typeZombie;
     }
 
     teken(speler) {
       imageMode(CENTER);
-      if (this.x <= speler.x) {
-        image(zombiePlaatje,this.x,this.y,this.grootte,this.grootte)
+      
+      if (this.typeZombie == 'klein') {
+        if (this.x <= speler.x) {
+        image(normaleZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
+        }
+        else {
+          image(normaleZombiePlaatje2,this.x,this.y,this.grootte,this.grootte)
+        }
       }
-      if (this.x > speler.x) {
-        image(zombiePlaatje2,this.x,this.y,this.grootte,this.grootte)
+
+      if (this.typeZombie == 'groot') {
+        if (this.x <= speler.x) {
+        image(groteZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
+        }
+        else {
+          image(groteZombiePlaatje2,this.x,this.y,this.grootte,this.grootte)
+        }
       }
+
+      if (this.typeZombie == 'eindBaas') {
+        if (this.x <= speler.x) {
+        image(eindBaasZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
+        }
+        else {
+          image(eindBaasZombiePlaatje2,this.x,this.y,this.grootte,this.grootte)
+        }
+      }
+
     }
 
     beweeg(speler) {

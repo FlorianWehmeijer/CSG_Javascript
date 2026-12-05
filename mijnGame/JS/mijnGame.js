@@ -11,14 +11,15 @@ var pistolPlaatje;
 var hartIcoon;
 var mapAchtergrond;
 var crosshair;
+var bekerIcoon;
 
 function preload() {
     normaleZombiePlaatje = loadImage('images/Zombie.png');
     normaleZombiePlaatje2 = loadImage('images/Zombie2.png');
-    groteZombiePlaatje = loadImage('images/BigZombie.png')
-    groteZombiePlaatje2 = loadImage('images/BigZombie2.png')
-    eindBaasZombiePlaatje = loadImage('images/BossZombie.png')
-    eindBaasZombiePlaatje2 = loadImage('images/BossZombie2.png')
+    groteZombiePlaatje = loadImage('images/BigZombie.png');
+    groteZombiePlaatje2 = loadImage('images/BigZombie2.png');
+    eindBaasZombiePlaatje = loadImage('images/BossZombie.png');
+    eindBaasZombiePlaatje2 = loadImage('images/BossZombie2.png');
     spelerPlaatje = loadImage('images/Speler.png');
     kogelPlaatje = loadImage('images/Bullet.png');
     kogelPlaatje2 = loadImage('images/Bullet2.png');
@@ -26,6 +27,7 @@ function preload() {
     hartIcoon = loadImage('images/heartIcon.jpg');
     mapAchtergrond = loadImage('images/map.png');
     crosshair = loadImage('images/crosshair.png');
+    bekerIcoon = loadImage('images/trophyIcon.png');
 }
 
 function setup() {

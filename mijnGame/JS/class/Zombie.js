@@ -1,7 +1,13 @@
 class Zombie {
-    constructor(grootte,snelheid,health,damageZombie,killScore,typeZombie) {
+    constructor(grootte,snelheid,health,damageZombie,killScore,typeZombie,speler) {
         this.x = random(50,1150);
         this.y = random(50,750);
+
+        while (dist(this.x, this.y,speler.x,speler.y) < 200) {
+        this.x = random(50, 1150);
+        this.y = random(50, 750);
+        }
+
         this.snelheid = snelheid;
         this.geraakt = false;
         this.currentTime = null;
@@ -12,13 +18,14 @@ class Zombie {
         this.health = health;
         this.killScore = killScore
         this.typeZombie = typeZombie;
+        this.speler = speler;
     }
 
-    teken(speler) {
+    teken() {
       imageMode(CENTER);
       
       if (this.typeZombie == 'klein') {
-        if (this.x <= speler.x) {
+        if (this.x <= this.speler.x) {
         image(normaleZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
         }
         else {
@@ -27,7 +34,7 @@ class Zombie {
       }
 
       if (this.typeZombie == 'groot') {
-        if (this.x <= speler.x) {
+        if (this.x <= this.speler.x) {
         image(groteZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
         }
         else {
@@ -36,7 +43,7 @@ class Zombie {
       }
 
       if (this.typeZombie == 'eindBaas') {
-        if (this.x <= speler.x) {
+        if (this.x <= this.speler.x) {
         image(eindBaasZombiePlaatje,this.x,this.y,this.grootte,this.grootte)
         }
         else {
@@ -46,9 +53,9 @@ class Zombie {
 
     }
 
-    beweeg(speler) {
-        var dx = speler.x - this.x;
-        var dy = speler.y - this.y;
+    beweeg() {
+        var dx = this.speler.x - this.x;
+        var dy = this.speler.y - this.y;
 
         var afstand = Math.sqrt(dx * dx + dy * dy);
 
@@ -58,10 +65,10 @@ class Zombie {
         }
     }
 
-    wordtGeraakt(speler) {
+    wordtGeraakt() {
       this.currentTime = millis();
       
-      if (dist(this.x,this.y,speler.x,speler.y)<(this.grootte/2)) {
+      if (dist(this.x,this.y,this.speler.x,this.speler.y)<(this.grootte/2)) {
         this.geraakt = true;
       }
       else {
@@ -70,7 +77,7 @@ class Zombie {
 
       if (this.geraakt == true) {
         if (this.currentTime - this.laasteKeerDamage > this.damageDelay) {
-        speler.health -= this.damageZombie;
+        this.speler.health -= this.damageZombie;
         this.laasteKeerDamage = millis();
         }
       }

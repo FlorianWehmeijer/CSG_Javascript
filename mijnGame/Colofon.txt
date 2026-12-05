@@ -143,12 +143,19 @@ https://www.w3schools.com/jsref/jsref_splice.asp
 for loop stoppen:
 https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20terminates%20the%20execution%20of%20a,the%20loop.%20No%20more%20loop%20iterations%20are%20executed
 
+zombie niet op speler laten spawnen:
+hulp Merijn + https://www.w3schools.com/js/js_loop_while.asp.
+
 zombie plaatjes:
 https://opengameart.org/content/mini-zombie
 
 Plaatje grote en eindbaas zombie met chatgpt.
 Promt: Maak voor mijn zombie shooter game nog 2 zombie prites (een grotere dan de eerste en 1 eindbaas zombie) hij moet passen bij de toegevoegde afbeelding Zombie. + sprite van kleine zombie toegevoegd.
 Resultaat: staat in images als Big Zombie and Boss Zombie.
+
+achtergrond speelveld ook met chatgpt gemaakt.
+Promt: Maak ook een bijpassende achtergrond van 1200x800 px. Gras achtergrond met stenen en bomen in de zelfde stijl als de zombies. (in de zelfde Chatgpt chat)
+resultaat: images/map.png
 
 speler plaatjes:
 https://opengameart.org/content/animated-top-down-survivor-player
@@ -167,6 +174,9 @@ https://icons8.com/icon/4DpNVfpKdNK1/heart
 
 crosshair:
 https://mod.io/g/crosshair-x/m/white-medium-crosshair-w-black-outline#description
+
+beker icoon:
+https://pngtree.com/freepng/line-trophy-cup-clip-art_13148951.html
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.

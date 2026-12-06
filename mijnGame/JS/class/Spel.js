@@ -149,6 +149,16 @@ class Spel {
   verwerkInvoer() {
     console.log('key: '+key+'   keyCode: '+keyCode);
 
+    if (this.toestand == 'spelen') {
+      if (keyCode == 82) {
+        this.reload();
+      }
+    }
+
+    if (keyCode == 27) {
+      noLoop();
+    }
+
     if (this.toestand == 'homescreen') {
       // Spatie
       if (keyCode == 32) {
@@ -162,13 +172,15 @@ class Spel {
       }
     }
 
-    if (keyCode == 27) {
-      noLoop();
-    }
-
     if (this.toestand == 'spelen') {
       if (key == 'v') {
         this.toestand = 'einde';
+      }
+    }
+
+    if (this.toestand == 'spelen') {
+      if (key == 'g') {
+        this.toestand = 'gewonnen';
       }
     }
 
@@ -189,15 +201,21 @@ class Spel {
     pop();
   }
 
-  tekenKnop(x,y,breedte,hoogte,tekst,toestand,nieuwSpel) {
+  tekenKnop(x,y,breedte,hoogte,bochthoek,tekst,toestand,tekstkleur,tekstgrootte,knopkleur,nieuwSpel) {
     push();
-    fill('white');
-    rect(x, y, breedte, hoogte);
+    fill(knopkleur);
+    strokeWeight(3);
+    rect(x, y, breedte, hoogte, bochthoek);
 
-    fill('black');
-    textSize(25);
+    noStroke();
+    fill(tekstkleur);
+    textSize(tekstgrootte);
+    textStyle(BOLD);
     textAlign(CENTER, CENTER);
-    text(tekst, x+0.5*breedte, y+0.5*hoogte);
+    stroke(0,0,0);
+    strokeWeight(2);
+    // text(tekst, x+0.3*breedte, y+0.5*hoogte);
+    text(tekst, x + breedte / 2, y + hoogte / 2);
 
     if (mouseIsPressed == true && mouseX > x && mouseX < x+breedte && mouseY > y && mouseY < y+hoogte) {
       this.toestand = toestand;
@@ -209,24 +227,50 @@ class Spel {
   }
 
   tekenHomeScreen() {
-    background('#fec013');
-    this.tekenTekst(0,0,'Klaar voor het spel?\nDruk spatie om te starten','black',20,CENTER);
+    imageMode(CORNER)
+    image(homeScreenAchtergrond,0,0, width, height);
+    this.tekenKnop(450, 440, 300, 75, 15,'SPELEN', 'spelen',color(255), 30,color(35, 75, 48));
+    this.tekenKnop(450, 535, 300, 65, 15,'HULPMENU', 'hulpmenu',color(255), 25,color(47, 75, 71), 'false');
+    push();
+    fill(25, 45, 42, 230);
+    stroke(230, 229, 222);
+    strokeWeight(3);
+    rect(800, 420, 230, 200, 15);
+    noStroke();
     if (this.highscore > 0) {
-      this.tekenTekst(400,-200,'HighScore: '+this.highscore+'\nHoogsteWave:'+this.hoogstewave,'black',20,CENTER);
+      this.tekenTekst(820, 55,'HIGHSCORE',color(230, 229, 222),22, LEFT);
+      this.tekenTekst(820, 90,this.highscore,color(255, 215, 0),30, LEFT);
+      this.tekenTekst(820, 145,'HOOGSTE WAVE',color(230, 229, 222),22, LEFT);
+      this.tekenTekst(820, 180,this.hoogstewave,color(255, 215, 0),30, LEFT);
+    } 
+    else {
+      this.tekenTekst(820, 55,'GEEN RECORD',color(255, 215, 0),22, LEFT);
+      this.tekenTekst(820, 100,'Start een potje \nom een highscore \nte plaatsen!',color(230, 229, 222),18, LEFT);
     }
-    this.tekenKnop(500,300,200,60,'START','spelen');
-    this.tekenKnop(1100,700,50,50,'?','hulpmenu');
+    pop();
   }
 
   tekenHulpMenu() {
-    background('#fec013');
-    rect(75,75,1050,650);
-    this.tekenTekst(0,0,'HULPMENU','black',20,CENTER);
-    this.tekenKnop(100,100,50,50,'↩','homescreen');
+    imageMode(CORNER)
+    image(hulpMenuAchtergrond, 0, 0, width, height);
+    push();
+    fill(0, 0, 0, 190);
+    stroke(180, 210, 150);
+    strokeWeight(3);
+    rect(300, 250, 600, 330, 15);
+    pop();
+
+    this.tekenTekst(350, -110,'BESTURING','yellow', 32, LEFT);
+    this.tekenTekst(350, -50,'BEWEGEN: WASD','white', 21, LEFT);
+    this.tekenTekst(350, 0,'RICHTEN: beweeg je muis','white', 21, LEFT);
+    this.tekenTekst(350, 50,'SCHIETEN: linkermuisknop','white', 21, LEFT);
+    this.tekenTekst(350, 100,'HERLADEN: druk op R','white', 21, LEFT);
+    this.tekenKnop(450, 630, 300, 65, 15,'TERUG NAAR MENU', 'homescreen',color(255), 22,color(47, 75, 71), 'false');
   }
 
   tekenSpeelScherm() {
-    image(mapAchtergrond, 600, 400, width, height);
+    imageMode(CORNER)
+    image(mapAchtergrond, 0, 0, width, height);
       for (var b = 0;b<this.zombieLijst.length;b++) {
       this.zombieLijst[b].teken();
       }
@@ -316,16 +360,37 @@ class Spel {
     pop();
   }
 
-  tekenEindScherm() {
-    background('#B50016');
-    this.tekenTekst(0,0,'Je bent doodgegaan!\nJe score: '+this.score+'.\n\nDruk op n om een nieuw spel te starten','white',20,CENTER);
-    this.tekenKnop(450,50,300,60,'Terug naar startscherm',null,'true');
+  tekenVerlorenScherm() {
+    imageMode(CORNER);
+    image(verlorenSchermAchtergrond, 0, 0, width, height);
+
+    push();
+    fill(0, 0, 0, 190);
+    stroke(180, 180, 180);
+    strokeWeight(3);
+    rect(330, 280, 540, 230, 15);
+    pop();
+    this.tekenTekst(380, -70,'JE OVERLEEFDE HET NIET','red', 30, LEFT);
+    this.tekenTekst(380, -5,'Eindscore: ' + this.score,'white', 25, LEFT);
+    this.tekenTekst(380, 45,'Bereikte wave: ' + this.wave,'white', 23, LEFT);
+    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255), 23,color(130, 35, 35), 'true');
+    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255), 23,color(47, 75, 71));
   }
 
   tekenWinScherm() {
-    background('#B50016');
-    this.tekenTekst(0,0,'Je hebt gewonnen!\nJe score: '+this.score+'.\n\nDruk op n om een nieuw spel te starten','white',20,CENTER);
-    this.tekenKnop(450,50,300,60,'Terug naar startscherm',null,'true');
+    imageMode(CORNER)
+    image(winSchermAchtergrond, 0, 0, width, height);
+    push();
+    fill(0, 0, 0, 180);
+    stroke(255, 210, 70);
+    strokeWeight(3);
+    rect(330, 280, 540, 230, 15);
+    pop();
+    this.tekenTekst(380, -70,'GEFELICITEERD!','yellow', 30, LEFT);
+    this.tekenTekst(380, -5,'Eindscore: ' + this.score,'white', 25, LEFT);
+    this.tekenTekst(380, 45,'Alle 10 waves overleefd!','white', 23, LEFT);
+    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255), 23,color(47, 110, 55), 'true');
+    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255), 23,color(47, 75, 71), 'false');
   }
 
   teken() {
@@ -341,7 +406,7 @@ class Spel {
       this.tekenSpeelScherm();
     }
     if (this.toestand == 'einde') {
-      this.tekenEindScherm();
+      this.tekenVerlorenScherm();
     }
     if (this.toestand == 'gewonnen') {
       this.tekenWinScherm();

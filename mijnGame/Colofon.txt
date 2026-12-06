@@ -157,6 +157,10 @@ achtergrond speelveld ook met chatgpt gemaakt.
 Promt: Maak ook een bijpassende achtergrond van 1200x800 px. Gras achtergrond met stenen en bomen in de zelfde stijl als de zombies. (in de zelfde Chatgpt chat)
 resultaat: images/map.png
 
+achtergrond homescreen, hulpmenu,winscherm en verlies scherm met chatpgt gemaakt in de zelfde chatgpt chat.
+promt: Maak vier achtergronden voor mijn zombie shooter-game: een startscherm, een gewonnen-scherm, een Game Over-scherm en een helpmenu. Gebruik dezelfde stijl als de zombie. Voeg zombies, bomen, gras en stenen toe , en hou genoeg ruimte vrij voor mijn eigen knoppe en tekst. 
+resultaat: Zombie Shooter Menu Grid.png
+
 speler plaatjes:
 https://opengameart.org/content/animated-top-down-survivor-player
 

@@ -14,6 +14,11 @@ var crosshair;
 var bekerIcoon;
 var paintStroke;
 var bloedSpetter;
+var homeScreenAchtergrond;
+var hulpMenuAchtergrond;
+var verlorenSchermAchtergrond;
+var winSchermAchtergrond;
+
 
 function preload() {
     normaleZombiePlaatje = loadImage('images/Zombie.png');
@@ -32,6 +37,10 @@ function preload() {
     bekerIcoon = loadImage('images/trophyIcon.png');
     paintStroke = loadImage('images/paintStroke.png');
     bloedSpetter = loadImage('images/bloodSpot.png');
+    homeScreenAchtergrond = loadImage('images/homeScreenAchtergrond.png');
+    hulpMenuAchtergrond = loadImage('images/hulpmenuAchtergrond.png');
+    verlorenSchermAchtergrond = loadImage('images/verlorenSchermAchtergrond.png');
+    winSchermAchtergrond = loadImage('images/winSchermAchtergrond.png');
 }
 
 function setup() {

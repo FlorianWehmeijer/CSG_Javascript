@@ -227,9 +227,6 @@ class Spel {
 
   tekenSpeelScherm() {
     image(mapAchtergrond, 600, 400, width, height);
-    if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
-        this.tekenTekst(0,-200,'wave ' + this.wave,'black',100,CENTER);
-      }
       for (var b = 0;b<this.zombieLijst.length;b++) {
       this.zombieLijst[b].teken();
       }
@@ -241,6 +238,9 @@ class Spel {
     this.tekenAmmoCounter();
     this.tekenHealthBar();
     this.tekenScorebord();
+    if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
+        this.tekenWaveBericht();
+      }
   }
 
   tekenAmmoCounter() {
@@ -299,6 +299,20 @@ class Spel {
     this.tekenTekst(150,-360,this.score,'yellow',22,LEFT);
     this.tekenTekst(-330,-360,'WAVE: ','white',20,CENTER);
     this.tekenTekst(305,-360,this.wave,'yellow',22,LEFT);
+    pop();
+  }
+
+  tekenWaveBericht() {
+    push();
+    scale(0.8);
+    translate(150,0);
+    image(bloedSpetter,435,200,350,300);
+    image(bloedSpetter,580,200,400,300);
+    image(bloedSpetter,700,220,500,400);
+    image(paintStroke,600,200,500,300);
+    stroke(192, 192, 192,180);
+    strokeWeight(3);
+    this.tekenTekst(0,-200,'WAVE ' + this.wave,'white',70,CENTER);
     pop();
   }
 

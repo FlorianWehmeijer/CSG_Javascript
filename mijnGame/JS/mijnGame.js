@@ -12,6 +12,8 @@ var hartIcoon;
 var mapAchtergrond;
 var crosshair;
 var bekerIcoon;
+var paintStroke;
+var bloedSpetter;
 
 function preload() {
     normaleZombiePlaatje = loadImage('images/Zombie.png');
@@ -28,6 +30,8 @@ function preload() {
     mapAchtergrond = loadImage('images/map.png');
     crosshair = loadImage('images/crosshair.png');
     bekerIcoon = loadImage('images/trophyIcon.png');
+    paintStroke = loadImage('images/paintStroke.png');
+    bloedSpetter = loadImage('images/bloodSpot.png');
 }
 
 function setup() {

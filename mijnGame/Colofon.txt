@@ -144,7 +144,7 @@ for loop stoppen:
 https://www.w3schools.com/js/js_break.asp#:~:text=The%20break%20statement%20terminates%20the%20execution%20of%20a,the%20loop.%20No%20more%20loop%20iterations%20are%20executed
 
 zombie niet op speler laten spawnen:
-hulp Merijn + https://www.w3schools.com/js/js_loop_while.asp.
+hulp Marijn + https://www.w3schools.com/js/js_loop_while.asp.
 
 zombie plaatjes:
 https://opengameart.org/content/mini-zombie
@@ -177,6 +177,13 @@ https://mod.io/g/crosshair-x/m/white-medium-crosshair-w-black-outline#descriptio
 
 beker icoon:
 https://pngtree.com/freepng/line-trophy-cup-clip-art_13148951.html
+
+paint stroke plaatje: 
+https://www.magnific.com/free-psd/black-brush-stroke_360852603.htm#fromView=detail&position=2&uuid=d75789e8-c583-460a-9fc3-5acb1e6d9d24&track=ais_hybrid&from_element=cross_selling__psd
+
+bloed spetters:
+https://www.vecteezy.com/png/57177577-blood-splatter-stain-on-transparent-background-in-a-chilling-horrorinspired-setting-horror-scene-blood-splatter-stain-on-transparent-background
+
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.
@@ -263,3 +270,6 @@ antwoord: Je code ziet er op het eerste gezicht grotendeels goed uit! Er zijn we
 
 kleur doorzichig: 
 https://p5js.org/reference/p5/fill/
+
+afbeelding transparant maken:
+ https://p5js.org/reference/p5/tint/ + https://p5js.org/examples/Imported-Media-Image-Transparency/

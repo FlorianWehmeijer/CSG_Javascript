@@ -13,6 +13,8 @@ class Spel {
     this.currentTime = null;
     this.laasteKeerGespawned = -1000;
     this.laasteKeerGespawnedGroteZombie = -1000;
+    this.laasteKeerKnop = -1000;
+    this.knopDelay = 200;
     this.spawnDelay = 1000;
     this.spawnDelayGroteZombie = 2000;
     this.laatsteSchot = -1000;
@@ -38,9 +40,16 @@ class Spel {
     this.toestand = 'homescreen';
     this.speler.x = 600;
     this.speler.y = 400;
-    this.nieuwWave();
-    this.speler.health = 100;
+    this.speler.health = this.speler.maxhealth;
     this.ammo = this.maxAmmo;
+    this.reloadStart = 0;
+    this.reloaden = false;
+    this.kogelLijst = [];
+    this.zombieLijst = [];
+    this.laasteKeerGespawned = -1000;
+    this.laasteKeerGespawnedGroteZombie = -1000;
+    this.laatsteSchot = -1000;
+    this.nieuwWave();
   }
 
   nieuwWave() {
@@ -149,28 +158,16 @@ class Spel {
   verwerkInvoer() {
     console.log('key: '+key+'   keyCode: '+keyCode);
 
-    if (this.toestand == 'spelen') {
+    if (this.toestand == 'spelen')  {
+      if (keyCode == 27){
+        this.toestand = 'pauze';
+      }
       if (keyCode == 82) {
         this.reload();
       }
     }
 
-    if (keyCode == 27) {
-      noLoop();
-    }
-
-    if (this.toestand == 'homescreen') {
-      // Spatie
-      if (keyCode == 32) {
-        this.toestand = 'spelen';
-      }
-    }
-
-    if (this.toestand == 'spelen') {
-      if (keyCode == 82) {
-        this.reload();
-      }
-    }
+    
 
     if (this.toestand == 'spelen') {
       if (key == 'v') {
@@ -184,11 +181,6 @@ class Spel {
       }
     }
 
-    if (this.toestand == 'einde') {
-      if (key == 'n') {
-        this.nieuwSpel();
-      }
-    }
   }
 
   tekenTekst(x,y,tekst,kleur,grootte,tekstAlign) {
@@ -203,8 +195,21 @@ class Spel {
 
   tekenKnop(x,y,breedte,hoogte,bochthoek,tekst,toestand,tekstkleur,tekstgrootte,knopkleur,nieuwSpel) {
     push();
-    fill(knopkleur);
-    strokeWeight(3);
+    if (mouseX > x && mouseX < x+breedte && mouseY > y && mouseY < y+hoogte) {
+      fill(31, 50, 43);
+      if (mouseIsPressed == true && this.currentTime - this.laasteKeerKnop > this.knopDelay) {
+        if (nieuwSpel == true) {
+          this.nieuwSpel();
+        }
+        this.toestand = toestand;
+        this.laasteKeerKnop = millis();
+      }
+    }
+    else {
+      fill(knopkleur);
+    }
+    stroke(180,210,150);
+    strokeWeight(1.5);
     rect(x, y, breedte, hoogte, bochthoek);
 
     noStroke();
@@ -214,23 +219,18 @@ class Spel {
     textAlign(CENTER, CENTER);
     stroke(0,0,0);
     strokeWeight(2);
-    // text(tekst, x+0.3*breedte, y+0.5*hoogte);
     text(tekst, x + breedte / 2, y + hoogte / 2);
 
-    if (mouseIsPressed == true && mouseX > x && mouseX < x+breedte && mouseY > y && mouseY < y+hoogte) {
-      this.toestand = toestand;
-      if (nieuwSpel == 'true') {
-        this.nieuwSpel();
-      }
-    }
     pop();
   }
 
   tekenHomeScreen() {
     imageMode(CORNER)
     image(homeScreenAchtergrond,0,0, width, height);
-    this.tekenKnop(450, 440, 300, 75, 15,'SPELEN', 'spelen',color(255), 30,color(35, 75, 48));
-    this.tekenKnop(450, 535, 300, 65, 15,'HULPMENU', 'hulpmenu',color(255), 25,color(47, 75, 71), 'false');
+    this.tekenKnop(450, 440, 300, 75, 15,'SPELEN', 'spelen',color(255,255,255), 30,color(35, 75, 48),true);
+    image(playIcon,470,458,40,40);
+    this.tekenKnop(450, 535, 300, 65, 15,'HULPMENU', 'hulpmenu',color(255,255,255), 25,color(47, 75, 71));
+    image(settingIcon,470,550,35,35);
     push();
     fill(25, 45, 42, 230);
     stroke(230, 229, 222);
@@ -251,21 +251,37 @@ class Spel {
   }
 
   tekenHulpMenu() {
-    imageMode(CORNER)
+    imageMode(CORNER);
     image(hulpMenuAchtergrond, 0, 0, width, height);
     push();
-    fill(0, 0, 0, 190);
+    fill(0, 0, 0, 200);
     stroke(180, 210, 150);
     strokeWeight(3);
-    rect(300, 250, 600, 330, 15);
+    rect(150, 90, 900, 580, 15);
+    image(hulpMenuAchtergrondTekst, 0, 0, width, height);
+    fill(180,210,150);
+    line(600, 250, 600, 580);
     pop();
-
-    this.tekenTekst(350, -110,'BESTURING','yellow', 32, LEFT);
-    this.tekenTekst(350, -50,'BEWEGEN: WASD','white', 21, LEFT);
-    this.tekenTekst(350, 0,'RICHTEN: beweeg je muis','white', 21, LEFT);
-    this.tekenTekst(350, 50,'SCHIETEN: linkermuisknop','white', 21, LEFT);
-    this.tekenTekst(350, 100,'HERLADEN: druk op R','white', 21, LEFT);
-    this.tekenKnop(450, 630, 300, 65, 15,'TERUG NAAR MENU', 'homescreen',color(255), 22,color(47, 75, 71), 'false');
+    imageMode(CENTER);
+    image(WASDicon, 230, 290, 90, 90);
+    this.tekenTekst(285, -130, 'Bewegen', 'white', 23, LEFT);
+    this.tekenTekst(285, -95, 'Verplaats de speler met WASD.', 'white', 16, LEFT);
+    image(AimIcon, 230, 420, 65, 65);
+    this.tekenTekst(285, 5, 'Richten', 'white', 23, LEFT);
+    this.tekenTekst(285, 40, 'Beweeg je muis om te richten.', 'white', 16, LEFT);
+    image(muisKlikIcon, 230, 550, 65, 95);
+    this.tekenTekst(285, 130, 'Schieten', 'white', 23, LEFT);
+    this.tekenTekst(285, 165, 'Klik links met je muis om te schieten.', 'white', 16, LEFT);
+    image(reloadIcon, 670, 290, 65, 65);
+    this.tekenTekst(725, -130, 'Herladen', 'white', 23, LEFT);
+    this.tekenTekst(725, -95, 'Druk op R om te herladen.', 'white', 16, LEFT);
+    image(storeIcon, 670, 420, 65, 65);
+    this.tekenTekst(725, 5, 'Winkel', 'white', 23, LEFT);
+    this.tekenTekst(725, 40, 'Druk op B om de winkel te openen.', 'white', 16, LEFT);
+    image(pauseIcon, 670, 550, 65, 65);
+    this.tekenTekst(725, 130, 'Pauzeren', 'white', 23, LEFT);
+    this.tekenTekst(725, 165, 'Druk op ESC om te pauzeren.', 'white', 16, LEFT);
+    this.tekenKnop(480, 630, 250, 65, 20,'TERUG', 'homescreen',color(255,255,255), 22,color(47, 75, 71));
   }
 
   tekenSpeelScherm() {
@@ -373,8 +389,8 @@ class Spel {
     this.tekenTekst(380, -70,'JE OVERLEEFDE HET NIET','red', 30, LEFT);
     this.tekenTekst(380, -5,'Eindscore: ' + this.score,'white', 25, LEFT);
     this.tekenTekst(380, 45,'Bereikte wave: ' + this.wave,'white', 23, LEFT);
-    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255), 23,color(130, 35, 35), 'true');
-    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255), 23,color(47, 75, 71));
+    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255,255,255), 23,color(130, 35, 35),true);
+    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255,255,255), 23,color(47, 75, 71));
   }
 
   tekenWinScherm() {
@@ -389,9 +405,25 @@ class Spel {
     this.tekenTekst(380, -70,'GEFELICITEERD!','yellow', 30, LEFT);
     this.tekenTekst(380, -5,'Eindscore: ' + this.score,'white', 25, LEFT);
     this.tekenTekst(380, 45,'Alle 10 waves overleefd!','white', 23, LEFT);
-    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255), 23,color(47, 110, 55), 'true');
-    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255), 23,color(47, 75, 71), 'false');
+    this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255,255,255), 23,color(47, 110, 55),true);
+    this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255,255,255), 23,color(47, 75, 71));
   }
+
+  tekenPauzeScherm() {
+    push();
+    this.tekenSpeelScherm();
+    fill(0,0,0,60);
+    rect(0,0,1200,800);
+    fill(25, 35, 32, 240);
+    stroke(180, 210, 150);
+    strokeWeight(3);
+    rect(350, 200, 500, 400, 20);
+    pop();
+    this.tekenTekst(0,-110, 'GEPAUZEERD', 'white', 42,CENTER);
+    this.tekenTekst(0,-50, 'Het spel staat stil.', 'white', 20,CENTER);
+    this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255),20,color(47, 100, 65));
+    this.tekenKnop(475,480,250,65, 15,'HOOFDMENU','homescreen',color(255),20,color(47, 75, 71));
+}
 
   teken() {
     this.currentTime = millis();
@@ -404,6 +436,9 @@ class Spel {
     if (this.toestand == 'spelen') {
       this.update();
       this.tekenSpeelScherm();
+    }
+    if (this.toestand == 'pauze') {
+      this.tekenPauzeScherm();
     }
     if (this.toestand == 'einde') {
       this.tekenVerlorenScherm();

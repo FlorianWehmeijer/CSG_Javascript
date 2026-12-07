@@ -188,6 +188,29 @@ https://www.magnific.com/free-psd/black-brush-stroke_360852603.htm#fromView=deta
 bloed spetters:
 https://www.vecteezy.com/png/57177577-blood-splatter-stain-on-transparent-background-in-a-chilling-horrorinspired-setting-horror-scene-blood-splatter-stain-on-transparent-background
 
+play icon plaatje:
+https://www.iconsdb.com/green-icons/play-icon.html
+
+settings icon:
+https://www.pngegg.com/en/png-fbvvv
+
+WASD icon;
+https://www.shutterstock.com/image-vector/wasd-keyboard-buttons-icon-game-control-1577954131
+
+aim icon:
+https://pngimg.com/image/87423
+
+muis icon:
+https://uxwing.com/left-click-icon/
+
+reload icon:
+https://game-icons.net/1x1/delapouite/machine-gun-magazine.html#download
+
+store icon:
+https://www.iconsdb.com/white-icons/shop-icon.html
+
+pause Icon:
+https://www.vecteezy.com/vector-art/5298954-pause-white-color-icon
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.
@@ -275,5 +298,3 @@ antwoord: Je code ziet er op het eerste gezicht grotendeels goed uit! Er zijn we
 kleur doorzichig: 
 https://p5js.org/reference/p5/fill/
 
-afbeelding transparant maken:
- https://p5js.org/reference/p5/tint/ + https://p5js.org/examples/Imported-Media-Image-Transparency/

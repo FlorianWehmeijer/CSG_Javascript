@@ -16,8 +16,17 @@ var paintStroke;
 var bloedSpetter;
 var homeScreenAchtergrond;
 var hulpMenuAchtergrond;
+var hulpMenuAchtergrondTekst;
 var verlorenSchermAchtergrond;
 var winSchermAchtergrond;
+var playIcon;
+var settingIcon;
+var WASDicon;
+var storeIcon;
+var reloadIcon;
+var pauseIcon;
+var AimIcon;
+var muisKlikIcon;
 
 
 function preload() {
@@ -39,8 +48,17 @@ function preload() {
     bloedSpetter = loadImage('images/bloodSpot.png');
     homeScreenAchtergrond = loadImage('images/homeScreenAchtergrond.png');
     hulpMenuAchtergrond = loadImage('images/hulpmenuAchtergrond.png');
+    hulpMenuAchtergrondTekst = loadImage('images/hulpmenuAchtergrondTekst.png');
     verlorenSchermAchtergrond = loadImage('images/verlorenSchermAchtergrond.png');
     winSchermAchtergrond = loadImage('images/winSchermAchtergrond.png');
+    playIcon =  loadImage('images/playIcon.png');
+    settingIcon = loadImage('images/settingsIcon.png');
+    reloadIcon = loadImage('images/realodIcon.png');
+    WASDicon = loadImage('images/WASD.png');
+    storeIcon = loadImage('images/Store icon.png');
+    AimIcon = loadImage('images/aimIcon.png');
+    muisKlikIcon = loadImage('images/mouseClickIcon.png');
+    pauseIcon = loadImage('images/pauseIcon.png');
 }
 
 function setup() {
@@ -58,4 +76,5 @@ function keyPressed() {
 
 function draw() {
   spel.teken();
+  // spel.tekenTekst(0,0,'HEALTH LATEN REGENEREN!!','RED',50,CENTER);
 }

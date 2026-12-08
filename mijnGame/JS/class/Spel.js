@@ -17,8 +17,6 @@ class Spel {
     this.knopDelay = 200;
     this.spawnDelay = 1000;
     this.spawnDelayGroteZombie = 2000;
-    this.laatsteSchot = -1000;
-    this.schietDelay = 500;
     this.waveBerichtStart = 0;
     this.waveBerichtTijd = 2500;
     this.highscore = 0;
@@ -27,11 +25,13 @@ class Spel {
     this.damageGroteZombie = 30;
     this.killScoreNormaleZombie = 100;
     this.killScoreGroteZombie = 250;
-    this.ammo = 12;
-    this.maxAmmo = 12;
     this.reloadStart = 0;
     this.reloadDelay = 2000;
     this.reloaden = false;
+    this.laatsteSchot = -1000;
+    this.pistol = new Pistol();
+    this.ar = new AR();
+    this.huidigWapen = this.pistol;
   }
 
   nieuwSpel() {
@@ -41,7 +41,9 @@ class Spel {
     this.speler.x = 600;
     this.speler.y = 400;
     this.speler.health = this.speler.maxhealth;
-    this.ammo = this.maxAmmo;
+    this.pistol = new Pistol();
+    this.ar = new AR();
+    this.huidigWapen = this.pistol;
     this.reloadStart = 0;
     this.reloaden = false;
     this.kogelLijst = [];
@@ -69,7 +71,11 @@ class Spel {
   }
   
   schiet() {
-    this.kogelLijst.push(new Kogel(this.speler.x,this.speler.y,mouseX,mouseY));
+   if (this.huidigWapen.ammo > 0) {
+    this.kogelLijst.push(new Kogel(this.speler.x,this.speler.y,mouseX,mouseY,this.huidigWapen));
+    this.huidigWapen.ammo--;
+    this.laatsteSchot = millis();
+   }
   }
 
   reload() {
@@ -81,10 +87,10 @@ class Spel {
 
   reloadUpdate() {
     if (this.reloaden == true) {
-      if (this.currentTime - this.reloadStart > this.reloadDelay) {
-        this.ammo = this.maxAmmo;
-        this.reloadStart = 0;
-        this.reloaden = false;
+        if (this.currentTime - this.reloadStart > this.reloadDelay) {
+          this.huidigWapen.herladen();
+          this.reloadStart = 0;
+          this.reloaden = false;
       }
     }
   }
@@ -111,15 +117,17 @@ class Spel {
         }
       }
       if (mouseIsPressed == true) {
-        if (this.currentTime - this.laatsteSchot > this.schietDelay && this.ammo > 0 && this.reloaden == false) {
+        if (this.currentTime - this.laatsteSchot > this.huidigWapen.schietDelay && this.huidigWapen.ammo > 0 && this.reloaden == false) {
           this.schiet();
-          this.laatsteSchot = millis();
-          this.ammo --;
         }
       }
       this.reloadUpdate();
       for (var i = 0; i < this.kogelLijst.length; i++) {
         this.kogelLijst[i].beweeg();
+        if (dist(this.kogelLijst[i].x,this.kogelLijst[i].y,this.kogelLijst[i].beginx,this.kogelLijst[i].beginy) > this.huidigWapen.maxafstand) {
+          this.kogelLijst.splice(i,1);
+          break;
+        }
         for (var j = 0; j < this.zombieLijst.length; j++) {
           if (this.kogelLijst[i].wordtGeraakt(this.zombieLijst[j])) {
             this.zombieLijst[j].health--;
@@ -133,7 +141,6 @@ class Spel {
           }
         }
       }
-      this.updatehighscore();
       this.speler.beweeg();
       if (this.speler.health <= 0) {
         this.toestand = 'einde'
@@ -164,6 +171,18 @@ class Spel {
       }
       if (keyCode == 82) {
         this.reload();
+      }
+      if (keyCode == 66) {
+        this.toestand = 'winkel';
+      }
+      if (keyCode == 49) {
+        this.huidigWapen = this.pistol;
+      }
+      if (keyCode == 50 && this.ar.gekocht == true) {
+        this.huidigWapen = this.ar;
+      }
+      if (keyCode == 80) {
+        this.ar.gekocht = true;
       }
     }
 
@@ -269,7 +288,7 @@ class Spel {
     image(AimIcon, 230, 420, 65, 65);
     this.tekenTekst(285, 5, 'Richten', 'white', 23, LEFT);
     this.tekenTekst(285, 40, 'Beweeg je muis om te richten.', 'white', 16, LEFT);
-    image(muisKlikIcon, 230, 550, 65, 95);
+    image(muisKlikIcon, 230, 542, 50, 75);
     this.tekenTekst(285, 130, 'Schieten', 'white', 23, LEFT);
     this.tekenTekst(285, 165, 'Klik links met je muis om te schieten.', 'white', 16, LEFT);
     image(reloadIcon, 670, 290, 65, 65);
@@ -282,6 +301,7 @@ class Spel {
     this.tekenTekst(725, 130, 'Pauzeren', 'white', 23, LEFT);
     this.tekenTekst(725, 165, 'Druk op ESC om te pauzeren.', 'white', 16, LEFT);
     this.tekenKnop(480, 630, 250, 65, 20,'TERUG', 'homescreen',color(255,255,255), 22,color(47, 75, 71));
+    image(plaatjePijl,525,660,40,40);
   }
 
   tekenSpeelScherm() {
@@ -309,7 +329,12 @@ class Spel {
     stroke("Yellow");
     strokeWeight(3);
     quad(950,775,1000,650,1175,650,1150,775);
-    image(pistolPlaatje,1075,700,150,150);
+    if (this.huidigWapen == this.pistol) {
+      image(pistolPlaatje,1075,700,150,150);
+    }
+    if (this.huidigWapen == this.ar) {
+      image(arPlaatje,1075,700,180,200);
+    }
     quad(1010,650,1030,600,1170,600,1160,650);
     strokeWeight(1);
     if (this.reloaden == true) {
@@ -317,13 +342,20 @@ class Spel {
       this.tekenTekst(495,226,'reloaden','white',25,CENTER);
     }
     else {
-      this.tekenTekst(448,226,this.ammo,'white',28,CENTER);
-      image(kogelPlaatje2,1120,625,40,40);
-      image(kogelPlaatje2,1140,625,40,40);
+      this.tekenTekst(452,226,this.huidigWapen.ammo,'white',28,CENTER);
+      if (this.huidigWapen == this.pistol) {
+        image(pistolAmmoPlaatje,1125,620,15,60);
+        image(pistolAmmoPlaatje,1140,620,15,60);
+      }
+      if (this.huidigWapen == this.ar) {
+        image(arAmmoPlaatje,1120,625,10,40);
+        image(arAmmoPlaatje,1130,625,10,40);
+        image(arAmmoPlaatje,1140,625,10,40);
+      }
       noStroke();
-      this.tekenTekst(478,226, '  / ' + this.maxAmmo,'lightgrey',22,CENTER);
+      this.tekenTekst(482,226, '  / ' + this.huidigWapen.maxAmmo,'lightgrey',22,CENTER);
       fill(255, 255, 0);
-      rect(975,755,(160/12*this.ammo),12);
+      rect(975,755,(160/this.huidigWapen.maxAmmo*this.huidigWapen.ammo),12);
     }
     noStroke();
     fill(255, 255, 0,100);
@@ -391,6 +423,7 @@ class Spel {
     this.tekenTekst(380, 45,'Bereikte wave: ' + this.wave,'white', 23, LEFT);
     this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255,255,255), 23,color(130, 35, 35),true);
     this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255,255,255), 23,color(47, 75, 71));
+    this.updatehighscore();
   }
 
   tekenWinScherm() {
@@ -407,6 +440,22 @@ class Spel {
     this.tekenTekst(380, 45,'Alle 10 waves overleefd!','white', 23, LEFT);
     this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255,255,255), 23,color(47, 110, 55),true);
     this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255,255,255), 23,color(47, 75, 71));
+    this.updatehighscore();
+  }
+
+  tekenWinkelScherm() {
+    push();
+    this.tekenSpeelScherm();
+    fill(0,0,0,60);
+    rect(0,0,1200,800);
+    fill(25, 35, 32, 240);
+    stroke(180, 210, 150);
+    strokeWeight(3);
+    rect(350, 200, 500, 400, 20);
+    pop();
+    this.tekenTekst(0,-110,'WINKEL','white',42,CENTER);
+    this.tekenTekst(0,-50,'Hier kan je upgrades kopen.','white',20,CENTER);
+    this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255),20,color(47, 100, 65));
   }
 
   tekenPauzeScherm() {
@@ -439,6 +488,9 @@ class Spel {
     }
     if (this.toestand == 'pauze') {
       this.tekenPauzeScherm();
+    }
+    if (this.toestand == 'winkel') {
+      this.tekenWinkelScherm();
     }
     if (this.toestand == 'einde') {
       this.tekenVerlorenScherm();

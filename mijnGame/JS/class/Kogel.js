@@ -1,8 +1,11 @@
 class Kogel {
-    constructor(x,y,muisX,muisY) {
+    constructor(x,y,muisX,muisY,huidigWapen) {
         this.x = x;
         this.y = y;
+        this.beginx = x;
+        this.beginy = y;
         this.snelheid = 5;
+        this.huidigWapen = huidigWapen;
 
         this.dx = muisX - x;
         this.dy = muisY - y;
@@ -23,9 +26,21 @@ teken() {
 
     var hoek = atan2(this.richtingY, this.richtingX);
     rotate(hoek);
-
+    rotate(0.5*PI);
     imageMode(CENTER);
-    image(kogelPlaatje, 0, 0, 50, 50);
+    // if (this.huidigWapen == spel.Pistol) {
+    //     image(pistolAmmoPlaatje, 0, 0, 10, 32);
+    // }
+    // if (this.huidigWapen == spel.ar) {
+    //     image(arAmmoPlaatje, 0, 0, 10, 32);
+    // }
+    // -> eerst had ik dit maar dit werkte niet. Toen aan de ingebouwde copilot van github gevraagd en die zei dat ik instanceof moest gebruiken.
+    if (this.huidigWapen instanceof Pistol) {
+        image(pistolAmmoPlaatje, 0, 0, 10, 32);
+    }
+    if (this.huidigWapen instanceof AR) {
+        image(arAmmoPlaatje, 0, 0, 10, 32);
+    }
     pop();
 }
 

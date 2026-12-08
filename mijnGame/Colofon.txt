@@ -170,8 +170,8 @@ https://www.vecteezy.com/vector-art/57632637-pixel-art-bullet-game-asset-design
 pistol plaatje: 
 https://www.shutterstock.com/image-vector/hand-drawn-police-black-glock-gun-2597538369?trackingId=27181d74-c538-4af8-b4cd-7daef39ae0ba&listId=searchResults
 
-kogel plaatje2:
-https://www.flaticon.com/free-icon/bullet_1461908
+kogel plaatje pistol en AR:
+https://www.shutterstock.com/nl/image-vector/set-brass-bullets-rifle-ammunition-vector-4217008639?trackingId=c4686a3a-68ec-413c-a974-4f4da35ace40&listId=searchResults
 
 hart icoontje: 
 https://icons8.com/icon/4DpNVfpKdNK1/heart
@@ -211,6 +211,12 @@ https://www.iconsdb.com/white-icons/shop-icon.html
 
 pause Icon:
 https://www.vecteezy.com/vector-art/5298954-pause-white-color-icon
+
+pijl:
+https://in.pinterest.com/pin/white-arrow-free-png--640848222013790869/
+
+assault rifle plaatje:
+https://www.vecteezy.com/png/66103473-isolated-assault-rifle-with-ergonomic-handle-side-view-on-transparent-background
 
 Kogel Draaien in goede richting:
 https://www.w3schools.com/jsref/jsref_atan2.asp en https://p5js.org/reference/p5/rotate/ gebruikt.

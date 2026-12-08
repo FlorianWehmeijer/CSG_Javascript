@@ -6,8 +6,10 @@ var eindBaasZombiePlaatje;
 var eindBaasZombiePlaatje2;
 var spelerPlaatje;
 var kogelPlaatje;
-var kogelPlaatje2;
+var arAmmoPlaatje;
+var pistolAmmoPlaatje;
 var pistolPlaatje;
+var arPlaatje;
 var hartIcoon;
 var mapAchtergrond;
 var crosshair;
@@ -27,6 +29,7 @@ var reloadIcon;
 var pauseIcon;
 var AimIcon;
 var muisKlikIcon;
+var plaatjePijl;
 
 
 function preload() {
@@ -38,8 +41,10 @@ function preload() {
     eindBaasZombiePlaatje2 = loadImage('images/BossZombie2.png');
     spelerPlaatje = loadImage('images/Speler.png');
     kogelPlaatje = loadImage('images/Bullet.png');
-    kogelPlaatje2 = loadImage('images/Bullet2.png');
     pistolPlaatje = loadImage('images/pistol.png');
+    arPlaatje = loadImage('images/assaultRifle.png');
+    pistolAmmoPlaatje = loadImage('images/pistolAmmo.png');
+    arAmmoPlaatje = loadImage('images/arAmmo.png');
     hartIcoon = loadImage('images/heartIcon.jpg');
     mapAchtergrond = loadImage('images/map.png');
     crosshair = loadImage('images/crosshair.png');
@@ -59,6 +64,7 @@ function preload() {
     AimIcon = loadImage('images/aimIcon.png');
     muisKlikIcon = loadImage('images/mouseClickIcon.png');
     pauseIcon = loadImage('images/pauseIcon.png');
+    plaatjePijl = loadImage('images/pijl.png');
 }
 
 function setup() {
@@ -76,5 +82,4 @@ function keyPressed() {
 
 function draw() {
   spel.teken();
-  // spel.tekenTekst(0,0,'HEALTH LATEN REGENEREN!!','RED',50,CENTER);
 }

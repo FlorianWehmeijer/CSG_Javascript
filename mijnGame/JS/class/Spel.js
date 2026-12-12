@@ -23,8 +23,10 @@ class Spel {
     this.hoogstewave = 0;
     this.damageNormaleZombie = 20;
     this.damageGroteZombie = 30;
+    this.damageEindBaas = 50;
     this.killScoreNormaleZombie = 100;
     this.killScoreGroteZombie = 250;
+    this.killScoreEindBaas = 500;
     this.reloadStart = 0;
     this.reloadDelay = 2000;
     this.reloaden = false;
@@ -32,6 +34,7 @@ class Spel {
     this.pistol = new Pistol();
     this.ar = new AR();
     this.huidigWapen = this.pistol;
+    this.wapenWinkel = new Wapenwinkel(this,this.speler);
   }
 
   nieuwSpel() {
@@ -65,7 +68,7 @@ class Spel {
       this.zombieLijst.push(new Zombie(60,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie,'klein',this.speler));
     }
     if (this.wave == 10) {
-      this.zombieLijst.push(new Zombie(150,0.5,5,this.damageNormaleZombie,this.killScoreNormaleZombie,'eindBaas',this.speler));
+      this.zombieLijst.push(new Zombie(150,0.6,20,this.damageEindBaas,this.killScoreEindBaas,'eindBaas',this.speler));
     }
     this.waveBerichtStart = millis();
   }
@@ -142,6 +145,7 @@ class Spel {
         }
       }
       this.speler.beweeg();
+      this.reloadDelay = this.huidigWapen.reloadTijd;
       if (this.speler.health <= 0) {
         this.toestand = 'einde'
       }
@@ -178,16 +182,12 @@ class Spel {
       if (keyCode == 49) {
         this.huidigWapen = this.pistol;
       }
-      if (keyCode == 50 && this.ar.gekocht == true) {
+      if (keyCode == 50 && this.wapenWinkel.arGekocht == true) {
         this.huidigWapen = this.ar;
-      }
-      if (keyCode == 80) {
-        this.ar.gekocht = true;
       }
     }
 
     
-
     if (this.toestand == 'spelen') {
       if (key == 'v') {
         this.toestand = 'einde';
@@ -313,7 +313,7 @@ class Spel {
       for (var i = 0; i < this.kogelLijst.length; i++) {
         this.kogelLijst[i].teken();
       }
-    this.speler.teken();
+    this.speler.teken(this.huidigWapen);
     image(crosshair,mouseX,mouseY,75,75);
     this.tekenAmmoCounter();
     this.tekenHealthBar();
@@ -446,16 +446,8 @@ class Spel {
   tekenWinkelScherm() {
     push();
     this.tekenSpeelScherm();
-    fill(0,0,0,60);
-    rect(0,0,1200,800);
-    fill(25, 35, 32, 240);
-    stroke(180, 210, 150);
-    strokeWeight(3);
-    rect(350, 200, 500, 400, 20);
-    pop();
-    this.tekenTekst(0,-110,'WINKEL','white',42,CENTER);
-    this.tekenTekst(0,-50,'Hier kan je upgrades kopen.','white',20,CENTER);
-    this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255),20,color(47, 100, 65));
+    this.wapenWinkel.teken();
+    this.tekenKnop(475,700,250,65, 15,'VERDER SPELEN','spelen',color(255,255,255),20,color(47, 100, 65));
   }
 
   tekenPauzeScherm() {
@@ -470,8 +462,8 @@ class Spel {
     pop();
     this.tekenTekst(0,-110, 'GEPAUZEERD', 'white', 42,CENTER);
     this.tekenTekst(0,-50, 'Het spel staat stil.', 'white', 20,CENTER);
-    this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255),20,color(47, 100, 65));
-    this.tekenKnop(475,480,250,65, 15,'HOOFDMENU','homescreen',color(255),20,color(47, 75, 71));
+    this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255,255,255),20,color(47, 100, 65));
+    this.tekenKnop(475,480,250,65, 15,'HOOFDMENU','homescreen',color(255,255,255),20,color(47, 75, 71));
 }
 
   teken() {

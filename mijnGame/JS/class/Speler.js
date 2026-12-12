@@ -42,7 +42,7 @@ class Speler {
     this.y = constrain(this.y, 25, canvas.height - 25);
   }
   
-  teken() {
+  teken(huidigWapen) {
     push();
     translate(this.x, this.y);
 
@@ -52,7 +52,12 @@ class Speler {
     rotate(hoek);
 
     imageMode(CENTER);
-    image(spelerPlaatje, 0, 0, 70, 70);
+    if(huidigWapen instanceof AR) {
+        image(spelerPlaatje2, 0, 0, 80, 65);
+    }
+    if(huidigWapen instanceof Pistol) {
+        image(spelerPlaatje, 0, 0, 70, 70);
+    }
     pop();
   }
 

@@ -5,6 +5,7 @@ var groteZombiePlaatje2;
 var eindBaasZombiePlaatje;
 var eindBaasZombiePlaatje2;
 var spelerPlaatje;
+var spelerPlaatje2;
 var kogelPlaatje;
 var arAmmoPlaatje;
 var pistolAmmoPlaatje;
@@ -40,6 +41,7 @@ function preload() {
     eindBaasZombiePlaatje = loadImage('images/BossZombie.png');
     eindBaasZombiePlaatje2 = loadImage('images/BossZombie2.png');
     spelerPlaatje = loadImage('images/Speler.png');
+    spelerPlaatje2 = loadImage('images/Speler2.png');
     kogelPlaatje = loadImage('images/Bullet.png');
     pistolPlaatje = loadImage('images/pistol.png');
     arPlaatje = loadImage('images/assaultRifle.png');

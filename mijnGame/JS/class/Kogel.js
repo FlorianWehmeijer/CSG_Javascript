@@ -45,7 +45,7 @@ teken() {
 }
 
     wordtGeraakt(zombie) {
-        if (dist(this.x, this.y, zombie.x, zombie.y) < 50) {
+        if (dist(this.x, this.y, zombie.x, zombie.y) < (zombie.grootte/2)) {
             return true;
         }
         else {

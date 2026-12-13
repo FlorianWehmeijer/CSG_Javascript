@@ -22,6 +22,7 @@ var hulpMenuAchtergrond;
 var hulpMenuAchtergrondTekst;
 var verlorenSchermAchtergrond;
 var winSchermAchtergrond;
+var winSchermAchtergrondTekst;
 var playIcon;
 var settingIcon;
 var WASDicon;
@@ -58,6 +59,7 @@ function preload() {
     hulpMenuAchtergrondTekst = loadImage('images/hulpmenuAchtergrondTekst.png');
     verlorenSchermAchtergrond = loadImage('images/verlorenSchermAchtergrond.png');
     winSchermAchtergrond = loadImage('images/winSchermAchtergrond.png');
+    winSchermAchtergrondTekst = loadImage('images/winSchermAchtergrondTekst.png');
     playIcon =  loadImage('images/playIcon.png');
     settingIcon = loadImage('images/settingsIcon.png');
     reloadIcon = loadImage('images/realodIcon.png');

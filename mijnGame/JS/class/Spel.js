@@ -35,6 +35,9 @@ class Spel {
     this.ar = new AR();
     this.huidigWapen = this.pistol;
     this.wapenWinkel = new Wapenwinkel(this,this.speler);
+    this.hitMarkTimer = 0;
+    this.hitMarkX = 0;
+    this.hitMarkY = 0;
   }
 
   nieuwSpel() {
@@ -46,6 +49,7 @@ class Spel {
     this.speler.health = this.speler.maxhealth;
     this.pistol = new Pistol();
     this.ar = new AR();
+    this.pistol.maxAmmo = 12;
     this.huidigWapen = this.pistol;
     this.reloadStart = 0;
     this.reloaden = false;
@@ -55,6 +59,7 @@ class Spel {
     this.laasteKeerGespawnedGroteZombie = -1000;
     this.laatsteSchot = -1000;
     this.nieuwWave();
+    this.wapenWinkel.reset();
   }
 
   nieuwWave() {
@@ -135,10 +140,13 @@ class Spel {
           if (this.kogelLijst[i].wordtGeraakt(this.zombieLijst[j])) {
             this.zombieLijst[j].health--;
             this.kogelLijst.splice(i,1);
+            this.hitMarkTimer = 15;
+            this.hitMarkX = this.zombieLijst[j].x;
+            this.hitMarkY = this.zombieLijst[j].y;
             if (this.zombieLijst[j].health <= 0) {
+              this.score += this.zombieLijst[j].killScore;
               this.zombieLijst.splice(j,1);
               this.aantalZombies --;
-              this.score += 100;
             }
             break;
           }
@@ -191,6 +199,10 @@ class Spel {
     if (this.toestand == 'spelen') {
       if (key == 'v') {
         this.toestand = 'einde';
+      }
+      if (keyCode == 80) {
+        this.wave = 5;
+        this.score = 5000;
       }
     }
 
@@ -314,17 +326,48 @@ class Spel {
         this.kogelLijst[i].teken();
       }
     this.speler.teken(this.huidigWapen);
+    this.tekenDammageEffect();
+    this.tekenHitMark();
     image(crosshair,mouseX,mouseY,75,75);
     this.tekenAmmoCounter();
     this.tekenHealthBar();
     this.tekenScorebord();
     if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
         this.tekenWaveBericht();
-      }
+    }
+  }
+  
+  tekenDammageEffect() {
+    if (this.speler.damageTimer > 0) {
+      noStroke();
+      fill(255, 0, 0, 120);
+      rect(0, 0, 1200, 50);
+      rect(0, 750, 1200, 50);
+      rect(0, 50, 50, 700);
+      rect(1150, 50, 50, 700);
+      this.speler.damageTimer--;
+    }
+  }
+
+  tekenHitMark() {
+    if (this.hitMarkTimer > 0) {
+        push();
+        stroke(255,0,0);
+        strokeWeight(3);
+        line(this.hitMarkX - 12, this.hitMarkY - 12,this.hitMarkX - 4, this.hitMarkY - 4);
+        line(this.hitMarkX + 12, this.hitMarkY - 12,this.hitMarkX + 4, this.hitMarkY - 4);
+        line(this.hitMarkX - 12, this.hitMarkY + 12,this.hitMarkX - 4, this.hitMarkY + 4);
+        line(this.hitMarkX + 12, this.hitMarkY + 12,this.hitMarkX + 4, this.hitMarkY + 4);
+        pop();
+        this.hitMarkTimer--;
+    }
   }
 
   tekenAmmoCounter() {
     push();
+    if (this.wapenWinkel.arGekocht == true) {
+      translate(0, -20);
+    }
     fill(0,0,0,200);
     stroke("Yellow");
     strokeWeight(3);
@@ -336,6 +379,9 @@ class Spel {
       image(arPlaatje,1075,700,180,200);
     }
     quad(1010,650,1030,600,1170,600,1160,650);
+    if (this.wapenWinkel.arGekocht == true) {
+      quad(960,775,950,800,1135,800,1140,775);
+    }
     strokeWeight(1);
     if (this.reloaden == true) {
       noStroke();
@@ -360,6 +406,14 @@ class Spel {
     noStroke();
     fill(255, 255, 0,100);
     rect(975,755,160,12);
+    if (this.wapenWinkel.arGekocht == true) {
+      if (this.huidigWapen == this.ar) {
+        this.tekenTekst(448, 389,'Druk op 1 voor Pistol','white',16,CENTER);
+      }
+      if (this.huidigWapen == this.pistol) {
+        this.tekenTekst(448, 389,'Druk op 2 voor AR','white',16,CENTER);
+      }
+    }
     pop();
   }
 
@@ -433,13 +487,14 @@ class Spel {
     fill(0, 0, 0, 180);
     stroke(255, 210, 70);
     strokeWeight(3);
-    rect(330, 280, 540, 230, 15);
+    rect(350, 260, 500, 250, 15);
     pop();
-    this.tekenTekst(380, -70,'GEFELICITEERD!','yellow', 30, LEFT);
+    this.tekenTekst(380, -60,'GEFELICITEERD!','yellow', 32, LEFT);
     this.tekenTekst(380, -5,'Eindscore: ' + this.score,'white', 25, LEFT);
     this.tekenTekst(380, 45,'Alle 10 waves overleefd!','white', 23, LEFT);
     this.tekenKnop(350, 570, 240, 70, 15,'OPNIEUW', 'spelen',color(255,255,255), 23,color(47, 110, 55),true);
     this.tekenKnop(610, 570, 240, 70, 15,'HOOFDMENU', 'homescreen',color(255,255,255), 23,color(47, 75, 71));
+    image(winSchermAchtergrondTekst,0,0,width,height);
     this.updatehighscore();
   }
 

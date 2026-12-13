@@ -9,6 +9,7 @@ class Speler {
     this.stapGrootte = 3;
     this.health = 100;
     this.maxhealth = 100;
+    this.damageTimer = 0;
   }
   
   beweeg() {

@@ -5,9 +5,9 @@ class Wapenwinkel {
         this.arGekocht = false;
         this.healthGekocht = false;
         this.pistolUpgradeGekocht = false;
-        this.pistolPrijs = 1000;
-        this.arPrijs = 5000;
-        this.healthPrijs = 1500;
+        this.pistolPrijs = 7500;
+        this.arPrijs = 15000;
+        this.healthPrijs = 5000;
     }
 
     reset() {
@@ -35,6 +35,7 @@ class Wapenwinkel {
             if (mouseIsPressed == true) {
                 if(item == 'pistolAmmo' && this.spel.score >= this.pistolPrijs) {
                     this.pistolUpgradeGekocht = true;
+                    this.spel.pistol.maxAmmo = 18;
                     this.spel.score -= this.pistolPrijs;
                 }
                 if(item == 'ar' && this.spel.score >= this.arPrijs) {
@@ -43,6 +44,7 @@ class Wapenwinkel {
                 }
                 if(item == 'health' && this.spel.score >= this.healthPrijs) {
                     this.healthGekocht = true;
+                    this.speler.health += 20;
                     this.spel.score -= this.healthPrijs;
                 }
             }
@@ -81,7 +83,12 @@ class Wapenwinkel {
             stroke(180,210,150);
             strokeWeight(1.5);
             rect(650, 237.5, 250, 55,15);
-            this.tekenTekst(710,265,'🔒︎ '+this.pistolPrijs + ' punten' ,'white',18);
+            if (this.pistolUpgradeGekocht == true) {
+                this.tekenTekst(670,265,'Je hebt de upgrade al gekocht','white',15);
+            }
+            else {
+                this.tekenTekst(710,265,'🔒︎ '+this.pistolPrijs + ' punten' ,'white',18);
+            }
         }
     }
 
@@ -95,7 +102,7 @@ class Wapenwinkel {
         this.tekenTekst(385, 440, '▸ Sneller schieten \n▸ 30 Ammo', 'lightgrey', 18);
         image(arPlaatje, 335, 425, 80, 80);
         pop();
-        if (this.arGekocht == false && this.spel.wave >= 5 && this.score >= this.arPrijs) {
+        if (this.arGekocht == false && this.spel.wave >= 5 && this.spel.score >= this.arPrijs) {
             this.tekenKoopKnop(650, 397.5, 250, 55, 15,'Koop voor '+this.arPrijs+' punten', 'white', 15, color(47, 75, 71),'ar');
         }
         else {
@@ -103,15 +110,20 @@ class Wapenwinkel {
             stroke(180,210,150);
             strokeWeight(1.5);
             rect(650, 397.5, 250, 55,15);
-            if (this.spel.score < this.arPrijs && this.spel.wave < 5) {
-                this.tekenTekst(725,425,'🔒︎ Wave 5','white',18);
+            if (this.arGekocht == true) {
+                this.tekenTekst(670,425,'Je hebt het wapen al gekocht','white',15);
             }
             else {
-                if (this.spel.wave < 5) {
-                this.tekenTekst(725,425,'🔒︎ Wave 5','white',18);  
+                if (this.spel.score < this.arPrijs && this.spel.wave < 5) {
+                    this.tekenTekst(725,425,'🔒︎ Wave 5','white',18);
                 }
-                if (this.spel.score < this.arPrijs) {
-                this.tekenTekst(710,425,'🔒︎ '+this.arPrijs + ' punten','white',18);
+                else {
+                    if (this.spel.wave < 5) {
+                    this.tekenTekst(725,425,'🔒︎ Wave 5','white',18);  
+                    }
+                    if (this.spel.score < this.arPrijs) {
+                    this.tekenTekst(710,425,'🔒︎ '+this.arPrijs + ' punten','white',18);
+                    }
                 }
             }
         }
@@ -127,7 +139,7 @@ class Wapenwinkel {
         this.tekenTekst(385, 595, '▸ Herstel 20 health', 'lightgrey', 18);
         image(hartIcoon, 335, 585, 60, 60);
         pop();
-        if (this.healthGekocht == false && this.spel.score >= this.healthPrijs) {
+        if (this.healthGekocht == false && this.spel.score >= this.healthPrijs && this.speler.health < this.speler.maxhealth) {
             this.tekenKoopKnop(650,557.5,250,55,15,'Koop voor '+this.healthPrijs+' punten','white',15,color(47, 75, 71),'health')
         }
         else {
@@ -135,13 +147,17 @@ class Wapenwinkel {
             stroke(180,210,150);
             strokeWeight(1.5);
             rect(650, 557.5, 250, 55,15);
-            this.tekenTekst(710,585,'🔒︎ '+this.healthPrijs + ' punten' ,'white',18);
+            if (this.speler.health == this.speler.maxhealth) {
+                this.tekenTekst(660,585,'Je hebt al volledige gezondheid!','white',15);
+            }
+            else {
+                this.tekenTekst(710,585,'🔒︎ '+this.healthPrijs + ' punten' ,'white',18);   
+            }
         }
     }
 
     teken() {
         push();
-
         fill(0, 0, 0, 200);
         noStroke();
         rect(0, 0, width, height);

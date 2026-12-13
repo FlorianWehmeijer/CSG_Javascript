@@ -12,8 +12,4 @@ class Pistol {
         this.ammo = this.maxAmmo;
     }
 
-    upgradeAmmo() {
-        this.maxAmmo += 5;
-        this.ammo += 5;
-    }
 }

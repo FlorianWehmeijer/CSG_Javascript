@@ -78,6 +78,7 @@ class Zombie {
       if (this.geraakt == true) {
         if (this.currentTime - this.laasteKeerDamage > this.damageDelay) {
         this.speler.health -= this.damageZombie;
+        this.speler.damageTimer = 60;
         this.laasteKeerDamage = millis();
         }
       }

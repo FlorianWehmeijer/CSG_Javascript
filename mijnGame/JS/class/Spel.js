@@ -41,6 +41,7 @@ class Spel {
   }
 
   nieuwSpel() {
+    this.speler.damageTimer = 0;
     this.wave = 0;
     this.score = 0;
     this.toestand = 'homescreen';
@@ -202,7 +203,7 @@ class Spel {
       }
       if (keyCode == 80) {
         this.wave = 5;
-        this.score = 5000;
+        this.score = 50000;
       }
     }
 

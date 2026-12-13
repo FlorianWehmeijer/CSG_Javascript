@@ -32,7 +32,7 @@ class Wapenwinkel {
          push();
         if (mouseX > x && mouseX < x+breedte && mouseY > y && mouseY < y+hoogte) {
             fill(31, 50, 43);
-            if (mouseIsPressed == true) {
+            if (mouseIsPressed == true && this.spel.currentTime - this.spel.laasteKeerKnop > this.spel.knopDelay) {
                 if(item == 'pistolAmmo' && this.spel.score >= this.pistolPrijs) {
                     this.pistolUpgradeGekocht = true;
                     this.spel.pistol.maxAmmo = 18;
@@ -44,9 +44,16 @@ class Wapenwinkel {
                 }
                 if(item == 'health' && this.spel.score >= this.healthPrijs) {
                     this.healthGekocht = true;
-                    this.speler.health += 20;
+                    if (this.speler.health + 20 > this.speler.maxhealth) {
+                        this.speler.health = this.speler.maxhealth;
+                    }
+                    else {
+                        this.speler.health += 20;
+                    }
+
                     this.spel.score -= this.healthPrijs;
                 }
+                this.spel.laasteKeerKnop = millis();
             }
         }
         else {
@@ -139,7 +146,7 @@ class Wapenwinkel {
         this.tekenTekst(385, 595, '▸ Herstel 20 health', 'lightgrey', 18);
         image(hartIcoon, 335, 585, 60, 60);
         pop();
-        if (this.healthGekocht == false && this.spel.score >= this.healthPrijs && this.speler.health < this.speler.maxhealth) {
+        if (this.spel.score >= this.healthPrijs && this.speler.health < this.speler.maxhealth) {
             this.tekenKoopKnop(650,557.5,250,55,15,'Koop voor '+this.healthPrijs+' punten','white',15,color(47, 75, 71),'health')
         }
         else {

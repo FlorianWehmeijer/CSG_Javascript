@@ -225,13 +225,16 @@ class Spel {
     pop();
   }
 
-  tekenKnop(x,y,breedte,hoogte,bochthoek,tekst,toestand,tekstkleur,tekstgrootte,knopkleur,nieuwSpel) {
+  tekenKnop(x,y,breedte,hoogte,bochthoek,tekst,toestand,tekstkleur,tekstgrootte,knopkleur,nieuwSpel,updatehighscore) {
     push();
     if (mouseX > x && mouseX < x+breedte && mouseY > y && mouseY < y+hoogte) {
       fill(31, 50, 43);
       if (mouseIsPressed == true && this.currentTime - this.laasteKeerKnop > this.knopDelay) {
         if (nieuwSpel == true) {
           this.nieuwSpel();
+        }
+        if (updatehighscore == true) {
+          this.updatehighscore();
         }
         this.toestand = toestand;
         this.laasteKeerKnop = millis();
@@ -333,6 +336,9 @@ class Spel {
     this.tekenAmmoCounter();
     this.tekenHealthBar();
     this.tekenScorebord();
+    if (this.reloaden == false && this.huidigWapen.ammo == 0) {
+      this.tekenReloadMelding();
+    }
     if (this.currentTime - this.waveBerichtStart < this.waveBerichtTijd) {
         this.tekenWaveBericht();
     }
@@ -362,6 +368,17 @@ class Spel {
         pop();
         this.hitMarkTimer--;
     }
+  }
+
+  tekenReloadMelding() {
+    push();
+    fill(15, 20, 18, 220);
+    stroke(180, 210, 150);
+    strokeWeight(3);
+    rect(450, 40, 300, 100, 15);
+    pop();
+    this.tekenTekst(0, -330, 'MAGAZIJN LEEG!', color(255, 190, 80), 25, CENTER);
+    this.tekenTekst(0, -295, 'Druk op R om te herladen', color(255), 20, CENTER);
   }
 
   tekenAmmoCounter() {
@@ -519,7 +536,7 @@ class Spel {
     this.tekenTekst(0,-110, 'GEPAUZEERD', 'white', 42,CENTER);
     this.tekenTekst(0,-50, 'Het spel staat stil.', 'white', 20,CENTER);
     this.tekenKnop(475,390,250,65, 15,'VERDER SPELEN','spelen',color(255,255,255),20,color(47, 100, 65));
-    this.tekenKnop(475,480,250,65, 15,'HOOFDMENU','homescreen',color(255,255,255),20,color(47, 75, 71));
+    this.tekenKnop(475,480,250,65, 15,'HOOFDMENU','homescreen',color(255,255,255),20,color(47, 75, 71),false,true);
 }
 
   teken() {

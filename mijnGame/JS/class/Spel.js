@@ -74,7 +74,7 @@ class Spel {
       this.zombieLijst.push(new Zombie(60,0.75,1,this.damageNormaleZombie,this.killScoreNormaleZombie,'klein',this.speler));
     }
     if (this.wave == 10) {
-      this.zombieLijst.push(new Zombie(150,0.6,20,this.damageEindBaas,this.killScoreEindBaas,'eindBaas',this.speler));
+      this.zombieLijst.push(new Zombie(150,0.6,50,this.damageEindBaas,this.killScoreEindBaas,'eindBaas',this.speler));
     }
     this.waveBerichtStart = millis();
   }
@@ -196,22 +196,19 @@ class Spel {
       }
     }
 
-    
-    if (this.toestand == 'spelen') {
-      if (key == 'v') {
-        this.toestand = 'einde';
-      }
-      if (keyCode == 80) {
-        this.wave = 5;
-        this.score = 50000;
-      }
-    }
-
-    if (this.toestand == 'spelen') {
-      if (key == 'g') {
-        this.toestand = 'gewonnen';
-      }
-    }
+    // -> handige toetsen om te testen.
+    // if (this.toestand == 'spelen') {
+    //   if (key == 'v') {
+    //     this.toestand = 'einde';
+    //   }
+    //   if (keyCode == 80) {
+    //     this.wave = 5;
+    //     this.score = 50000;
+    //   }
+    //   if (key == 'g') {
+    //     this.toestand = 'gewonnen';
+    //   }
+    // }
 
   }
 
@@ -521,6 +518,7 @@ class Spel {
     this.tekenSpeelScherm();
     this.wapenWinkel.teken();
     this.tekenKnop(475,700,250,65, 15,'VERDER SPELEN','spelen',color(255,255,255),20,color(47, 100, 65));
+    pop();
   }
 
   tekenPauzeScherm() {
